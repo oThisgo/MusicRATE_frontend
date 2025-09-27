@@ -1,36 +1,97 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<div align="center">
 
-## Getting Started
+# 🎧 MusicRate (Frontend)
 
-First, run the development server:
+Plataforma estilo RottenTomatoes / Metacritic / IMDb focada em descobrir e valorizar artistas e lançamentos independentes usando dados da API do Spotify e avaliações da comunidade.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+</div>
+
+## 🧱 Stack
+
+- Next.js 15 (App Router, React 19, Turbopack)
+- TypeScript
+- Tailwind CSS v4
+- ESLint (config Next) + futura adoção de Prettier (opcional)
+
+## 🚀 Objetivo
+Permitir que usuários:
+
+- Avaliem álbuns, faixas e artistas
+- Sigam artistas e vejam tendências da cena independente
+- Descubram novos lançamentos filtrados por métricas (popularidade, seguidores, etc.) priorizando artistas menores
+- Comentem e interajam sobre obras
+
+## 🔌 Integração Backend
+O backend (Laravel) fornecerá endpoints para:
+
+- CRUD de avaliações / notas agregadas
+- Comentários e threads
+- Relacionamentos (seguir artista / usuário)
+- Autenticação (provavelmente JWT ou Sanctum)
+- Proxy seguro para Spotify (obter tokens e filtrar dados)
+
+O frontend NÃO deve expor `client_secret` do Spotify. Todo fluxo OAuth ou Client Credentials ocorre no backend.
+
+## 📁 Estrutura (inicial)
+
+```
+src/
+	app/
+		(rotas - App Router)
+	components/
+	lib/
+	styles/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔑 Variáveis de Ambiente
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copie `.env.example` para `.env.local` e ajuste conforme necessário.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Nome | Descrição | Frontend | Exemplo |
+|------|-----------|----------|---------|
+| NEXT_PUBLIC_BACKEND_API_BASE_URL | URL base da API Laravel | Sim | http://localhost:8000/api |
+| NEXT_PUBLIC_IMAGE_BASE_URL | CDN/host de imagens custom | Opcional | https://cdn.example.com |
+| NEXT_PUBLIC_FEATURE_TRENDING | Feature flag tendências | Sim | true |
+| NEXT_PUBLIC_FEATURE_RATINGS | Feature flag avaliações | Sim | true |
 
-## Learn More
+Credenciais Spotify: mantenha em variáveis privadas no backend (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`).
 
-To learn more about Next.js, take a look at the following resources:
+## 🏃‍♂️ Rodando Localmente
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Acesse: http://localhost:3000
 
-## Deploy on Vercel
+## 🧪 Próximos Passos (roadmap sugerido)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Layout base (Navbar/Footer) e tema dark/light
+- Modelos de tipos (Artist, Album, Track, Rating, User)
+- Paginações e busca incremental (debounce)
+- Sistema de autenticação (login, registro) integrado ao Laravel
+- Rate limiter visual para evitar spam de avaliações
+- Página de tendências (agregação por recorte temporal)
+- Otimização de imagens e cache incremental (React Server Components + revalidate)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧱 Convenções de Código
+
+- Imports absolutos com alias `@/`
+- Componentes server vs client: usar `"use client"` somente quando necessário (interações, estado, hooks)
+- Separar lógica de fetch em `src/lib/`
+
+## 🛡️ Qualidade
+
+Executar lint:
+```bash
+npm run lint
+```
+
+Adicionar futuramente: testes com Vitest/Testing Library.
+
+## 📄 Licença
+Definir posteriormente (MIT sugerido se open source).
+
+---
+Made with ❤️ para apoiar artistas independentes.
